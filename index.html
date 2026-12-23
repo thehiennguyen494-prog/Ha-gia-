@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>Mở Nhanh Hạ Giá — Regensburg</title>
+
+  <!-- Ép tải lại sale-icon.png thật, bỏ qua cache cũ -->
+  <link rel="icon" type="image/png" href="sale-icon.png?v=20261223" />
+  <link rel="apple-touch-icon" href="sale-icon.png?v=20261223" />
+  <meta name="theme-color" content="#0f4c81" />
+
+  <!-- Font tiếng Việt rõ nét, dễ đọc cho người cao tuổi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --primary: #0f4c81;
+      --border: #cbd5e1;
+      --font-vi: "Be Vietnam Pro", "Roboto", "Noto Sans", "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-vi);
+      font-size: 22px;
+      line-height: 1.45;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px 12px 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input, button, a {
+      font-family: var(--font-vi);
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .plz-box {
+      background: var(--card);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plz-box label {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .plz-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .plz-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 58px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 3px solid var(--primary);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .plz-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .plz-status {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.92);
+    }
+
+    .btn-sm {
+      width: auto;
+      min-height: 54px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 12px;
+    }
+
+    .btn-full-sm {
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+      border-radius: 12px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-netto { background: #ffe500; border-color: #d6001c; color: #b80018; }
+    .btn-edeka { background: #00509e; border-color: #ffdf00; color: #ffdf00; }
+    .btn-lidl { background: #0050aa; border-color: #fff000; color: #ffffff; }
+    .btn-aldi { background: #001f5b; border-color: #00a0e3; color: #ffffff; }
+    .btn-rewe { background: #cc071e; border-color: #8f0515; color: #ffffff; }
+    .btn-kaufland { background: #e10915; border-color: #9b060e; color: #ffffff; }
+    .btn-penny { background: #cd1719; border-color: #8a0f10; color: #ffffff; }
+    .btn-dm { background: #003876; border-color: #e6007e; color: #ffffff; }
+    .btn-rossmann { background: #c8102e; border-color: #8a0b20; color: #ffffff; }
+    .btn-portal { background: #1e293b; border-color: #0f172a; color: #ffffff; }
+
+    @media (min-width: 720px) {
+      .wrap { max-width: 760px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="pageTitle">🛒 Hạ Giá — Regensburg</h1>
+      <button type="button" id="fontBtn" class="btn btn-sm">A+</button>
+    </header>
+
+    <div class="section-label">Vào thẳng trang Angebot siêu thị</div>
+    <div class="grid">
+      <a class="btn btn-netto" target="_blank" rel="noopener"
+         href="https://www.netto-online.de/angebote/c-N07">
+        Netto Angebote
+      </a>
+      <a class="btn btn-edeka" target="_blank" rel="noopener"
+         href="https://www.kaufda.de/contentViewer/static/396d82ed-0dc7-4186-8fd8-181736519292?adFormat=ad_format__brochure_card_cover&amp;adPlacement=ad_placement__seo_brochure_box&amp;lat=49.0165&amp;lng=12.1009&amp;pageType=LOCAL_SEARCH_RESULTS_PAGE&amp;retailerName=EDEKA&amp;sourceValue=Regensburg&amp;sourceType=PORTAL_WIDGET&amp;visitOriginType=WEB_REFERRER_SEO&amp;zip=93059&amp;page=2&amp;locality=Regensburg">
+        EDEKA Angebote (93059)
+      </a>
+      <a class="btn btn-lidl" target="_blank" rel="noopener"
+         href="https://www.lidl.de/c/billiger-montag/s10008001">
+        Lidl Angebote
+      </a>
+      <a class="btn btn-aldi" target="_blank" rel="noopener"
+         href="https://www.aldi-sued.de/angebote">
+        Aldi Süd Angebote
+      </a>
+      <a class="btn btn-rewe" target="_blank" rel="noopener"
+         href="https://www.rewe.de/angebote/">
+        REWE Angebote
+      </a>
+      <a class="btn btn-kaufland" target="_blank" rel="noopener"
+         href="https://filiale.kaufland.de/angebote/uebersicht.html">
+        Kaufland Angebote
+      </a>
+      <a class="btn btn-penny" target="_blank" rel="noopener"
+         href="https://www.penny.de/angebote">
+        Penny Angebote
+      </a>
+      <a class="btn btn-dm" target="_blank" rel="noopener"
+         href="https://www.dm.de/neu/aktionen">
+        dm Aktionen
+      </a>
+      <a class="btn btn-rossmann" target="_blank" rel="noopener"
+         href="https://www.rossmann.de/de/angebote/m/angebote">
+        Rossmann Angebote
+      </a>
+    </div>
+
+    <div class="section-label">Tổng hợp tờ rơi theo khu vực</div>
+    <div class="grid">
+      <a id="kaufdaBtn" class="btn btn-portal" target="_blank" rel="noopener"
+         href="https://www.kaufda.de/Regensburg/aktuelle-Prospekte">
+        kaufDA — Tờ rơi Regensburg
+      </a>
+      <a id="meinProspektBtn" class="btn btn-portal" target="_blank" rel="noopener"
+         href="https://www.meinprospekt.de/regensburg">
+        MeinProspekt — Regensburg
+      </a>
+      <a id="fleischBtn" class="btn btn-portal" target="_blank" rel="noopener"
+         href="https://www.meinprospekt.de/regensburg/angebote/fleisch">
+        Thịt giảm — Regensburg
+      </a>
+    </div>
+
+    <!-- Ô đổi khu vực theo PLZ (cuối cùng phía dưới) -->
+    <div class="plz-box">
+      <label for="plzInput">📍 Đổi nơi tìm (nhập PLZ 5 số, mặc định Regensburg):</label>
+      <div class="plz-row">
+        <input type="text" id="plzInput" class="plz-input" maxlength="5" inputmode="numeric" placeholder="VD: 80331" />
+      </div>
+      <div class="plz-actions">
+        <button type="button" id="applyPlzBtn" class="btn btn-full-sm btn-primary">Áp dụng PLZ</button>
+        <button type="button" id="resetRegensburgBtn" class="btn btn-full-sm">Về Regensburg</button>
+      </div>
+      <div class="plz-status" id="plzStatus">Đang dùng mặc định: Thành phố Regensburg</div>
+    </div>
+  </div>
+
+  <script>
+    const PLZ_KEY = 'angebote_custom_plz_v1';
+    const plzInput = document.getElementById('plzInput');
+    const plzStatus = document.getElementById('plzStatus');
+    const pageTitle = document.getElementById('pageTitle');
+    const kaufdaBtn = document.getElementById('kaufdaBtn');
+    const meinProspektBtn = document.getElementById('meinProspektBtn');
+    const fleischBtn = document.getElementById('fleischBtn');
+
+    function updateLinks(plz) {
+      const clean = (plz || '').replace(/\D/g, '').slice(0, 5);
+      plzInput.value = clean;
+
+      if (clean.length === 5) {
+        localStorage.setItem(PLZ_KEY, clean);
+        pageTitle.textContent = `🛒 Hạ Giá — PLZ ${clean}`;
+        plzStatus.textContent = `Đang tìm tờ rơi theo mã: ${clean}`;
+
+        kaufdaBtn.href = `https://www.kaufda.de/${clean}`;
+        kaufdaBtn.textContent = `kaufDA — Tờ rơi ${clean}`;
+
+        meinProspektBtn.href = `https://www.meinprospekt.de/${clean}`;
+        meinProspektBtn.textContent = `MeinProspekt — ${clean}`;
+
+        fleischBtn.href = `https://www.meinprospekt.de/suche?q=Fleisch&plz=${clean}`;
+        fleischBtn.textContent = `Thịt giảm — ${clean}`;
+      } else {
+        localStorage.removeItem(PLZ_KEY);
+        pageTitle.textContent = '🛒 Hạ Giá — Regensburg';
+        plzStatus.textContent = 'Đang dùng mặc định: Thành phố Regensburg';
+
+        kaufdaBtn.href = 'https://www.kaufda.de/Regensburg/aktuelle-Prospekte';
+        kaufdaBtn.textContent = 'kaufDA — Tờ rơi Regensburg';
+
+        meinProspektBtn.href = 'https://www.meinprospekt.de/regensburg';
+        meinProspektBtn.textContent = 'MeinProspekt — Regensburg';
+
+        fleischBtn.href = 'https://www.meinprospekt.de/regensburg/angebote/fleisch';
+        fleischBtn.textContent = 'Thịt giảm — Regensburg';
+      }
+    }
+
+    document.getElementById('applyPlzBtn').addEventListener('click', () => {
+      const val = plzInput.value.replace(/\D/g, '').slice(0, 5);
+      if (val.length === 0) {
+        updateLinks('');
+      } else if (val.length === 5) {
+        updateLinks(val);
+      } else {
+        plzStatus.textContent = 'Nhập đủ 5 số PLZ (VD: 80331) hoặc bấm "Về Regensburg".';
+      }
+    });
+
+    plzInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('applyPlzBtn').click();
+      }
+    });
+
+    document.getElementById('resetRegensburgBtn').addEventListener('click', () => {
+      updateLinks('');
+    });
+
+    updateLinks(localStorage.getItem(PLZ_KEY) || '');
+
+    let scale = 1;
+    document.getElementById('fontBtn').addEventListener('click', () => {
+      scale = scale >= 1.3 ? 1 : Number((scale + 0.1).toFixed(1));
+      document.documentElement.style.fontSize = `${Math.round(22 * scale)}px`;
+    });
+  </script>
+</body>
+</html>
